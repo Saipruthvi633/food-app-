@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>dupe — find the look, not the markup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <nav>
+        <a class="brand" href="#">dupe<span>°</span></a>
+        <p class="nav-note">FIND THE LOOK. SPEND LESS.</p>
+        <button class="saved-link" id="savedLink">Saved <span id="savedCount">0</span></button>
+      </nav>
+
+      <section class="hero" id="searchView">
+        <div class="eyebrow"><i></i> VISUAL SHOPPING, MADE HONEST</div>
+        <h1>That look?<br /><em>Find its better-priced twin.</em></h1>
+        <p class="intro">Drop in a photo or product link. We’ll surface visually similar finds from your favourite fashion stores.</p>
+
+        <div class="search-panel">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tab="photo">Upload a photo</button>
+            <button class="tab" data-tab="link">Paste a link</button>
+          </div>
+          <div class="tab-content active" id="photoTab">
+            <label class="dropzone" id="dropzone" for="fileInput">
+              <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" />
+              <span class="upload-icon">↑</span>
+              <strong>Drop your inspiration here</strong>
+              <small>JPG, PNG or WEBP · up to 10MB</small>
+              <span class="choose">Choose photo</span>
+            </label>
+          </div>
+          <div class="tab-content" id="linkTab">
+            <div class="link-entry">
+              <label for="productUrl">Product URL</label>
+              <div><input id="productUrl" type="url" placeholder="https://www.brand.com/product/..." /><button id="linkSearch">Find dupes <span>→</span></button></div>
+              <small>Works best with product pages from fashion brands.</small>
+            </div>
+          </div>
+        </div>
+        <div class="trust"><span>✦</span> Your image is private and automatically removed after your search.</div>
+      </section>
+
+      <section class="processing hidden" id="processingView">
+        <div class="scan-card"><div class="scan-line"></div><span>✦</span></div>
+        <p class="eyebrow">ANALYSING THE LOOK</p>
+        <h2>Finding your closest<br /><em>style matches…</em></h2>
+        <div class="progress"><span></span></div>
+        <p class="process-label" id="processLabel">Identifying colour, fit and silhouette</p>
+      </section>
+
+      <section class="results hidden" id="resultsView">
+        <div class="result-top">
+          <button class="back" id="newSearch">← New search</button>
+          <div class="source-chip"><img id="sourceImage" src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=240&q=80" alt="Source look" /><span><b>Your inspiration</b><small>Red long-sleeve tee</small></span></div>
+          <p class="result-summary"><b id="matchCount">12</b> close matches · sorted for value</p>
+        </div>
+        <div class="result-heading"><h2>Meet your <em>matches.</em></h2><p>We prioritised the same shade, shape and easy everyday feel.</p></div>
+        <div class="controls">
+          <div class="filter-group" id="retailerFilters">
+            <button class="filter selected" data-retailer="all">All stores</button>
+            <button class="filter" data-retailer="Myntra">Myntra</button>
+            <button class="filter" data-retailer="Ajio">AJIO</button>
+            <button class="filter" data-retailer="Meesho">Meesho</button>
+          </div>
+          <label class="sort-label">SORT BY <select id="sort"><option value="value">Best value</option><option value="similarity">Most similar</option><option value="price">Lowest price</option></select></label>
+        </div>
+        <div class="product-grid" id="productGrid"></div>
+      </section>
+    </main>
+
+    <dialog id="compareModal">
+      <button class="close" id="closeModal">×</button>
+      <p class="eyebrow">SIDE-BY-SIDE</p>
+      <h2>How does it <em>compare?</em></h2>
+      <div class="compare-images"><figure><img id="compareSource" src="" alt="Your inspiration" /><figcaption>Your inspiration</figcaption></figure><span class="versus">vs</span><figure><img id="compareProduct" src="" alt="Match" /><figcaption id="compareName"></figcaption></figure></div>
+      <div class="compare-details" id="compareDetails"></div>
+      <a class="retailer-cta" id="retailerCta" href="https://www.myntra.com" target="_blank" rel="noreferrer">View on retailer <span>↗</span></a>
+    </dialog>
+    <script src="app.js"></script>
+  </body>
+</html>
